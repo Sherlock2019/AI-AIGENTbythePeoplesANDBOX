@@ -41,6 +41,7 @@ from services.ui.components.operator_banner import render_operator_banner
 from services.ui.components.telemetry_dashboard import render_telemetry_dashboard
 from services.ui.components.feedback import render_feedback_tab
 from services.ui.components.chat_assistant import render_chat_assistant
+from services.ui.components.customer_profile import render_decisions_table_with_profiles
 # Try to import LLM selector if available
 try:
     from services.ui.utils.llm_selector import render_llm_selector
@@ -1426,8 +1427,8 @@ with tab_run:
         df_view = merged_df.copy()
         if "decision" in df_view.columns and chosen:
             df_view = df_view[df_view["decision"].isin(chosen)]
-        st.dataframe(df_view, use_container_width=True)
-        
+        render_decisions_table_with_profiles(df_view, key="decisions_table_auto")
+
         st.markdown("## 📊 Dashboard")
         render_credit_dashboard(merged_df, st.session_state.get("currency_symbol", ""))
         st.info("💡 Demo data loaded automatically. Dashboard shows results from auto-run.")
@@ -2041,7 +2042,7 @@ with tab_run:
             df_view = merged_df.copy()
             if "decision" in df_view.columns and chosen:
                 df_view = df_view[df_view["decision"].isin(chosen)]
-            st.dataframe(df_view, use_container_width=True)
+            render_decisions_table_with_profiles(df_view, key="decisions_table_run")
 
             # ---- Dashboard ----
             st.markdown("## 📊 Dashboard")
